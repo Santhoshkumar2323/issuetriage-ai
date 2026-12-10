@@ -1,0 +1,31 @@
+{
+  "dataset": "1,589 real issues from microsoft/vscode-cpptools and microsoft/vscode",
+  "ranking": [
+    { "repo": "microsoft/vscode-cpptools", "duplicates": 185, "top1": 60, "top3": 77, "top5": 82 },
+    { "repo": "microsoft/vscode", "duplicates": 206, "top1": 81, "top3": 91, "top5": 94 }
+  ],
+  "verifier": [
+    {
+      "repo": "microsoft/vscode-cpptools",
+      "sample": "40 duplicates and 40 ordinary issues",
+      "embeddingOnly": {
+        "label": "Embedding similarity only (threshold 0.92)",
+        "recall": 20,
+        "precision": 42,
+        "falseAlarms": 20
+      },
+      "withVerifier": {
+        "label": "With the LLM verifier (confidence 0.7)",
+        "recall": 55,
+        "precision": 58,
+        "falseAlarms": 22
+      }
+    },
+    {
+      "repo": "microsoft/vscode",
+      "sample": null,
+      "embeddingOnly": null,
+      "withVerifier": null
+    }
+  ]
+}
