@@ -15,17 +15,27 @@
         "falseAlarms": 20
       },
       "withVerifier": {
-        "label": "With the LLM verifier (confidence 0.7)",
-        "recall": 55,
+        "label": "With the LLM verifier (confidence 0.9)",
+        "recall": 45,
         "precision": 58,
-        "falseAlarms": 22
+        "falseAlarms": 18
       }
     },
     {
       "repo": "microsoft/vscode",
-      "sample": null,
-      "embeddingOnly": null,
-      "withVerifier": null
+      "sample": "40 duplicates and 40 ordinary issues",
+      "embeddingOnly": {
+        "label": "Embedding similarity only (threshold 0.92)",
+        "recall": 48,
+        "precision": 63,
+        "falseAlarms": 15
+      },
+      "withVerifier": {
+        "label": "With the LLM verifier (confidence 0.9)",
+        "recall": 88,
+        "precision": 85,
+        "falseAlarms": 10
+      }
     }
   ]
 }

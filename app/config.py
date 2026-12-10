@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     similarity_threshold: float = 0.80
     candidate_threshold: float = 0.80
     verify_enabled: bool = True
-    verify_min_confidence: float = 0.7    
+    verify_min_confidence: float = 0.9    
     min_confidence: float = 0.60
     dry_run: bool = True
     max_jobs: int = 4
