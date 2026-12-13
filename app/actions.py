@@ -15,7 +15,7 @@ def is_confident(result: TriageResult) -> bool:
 
 def build_labels(result: TriageResult) -> list[str]:
     if not is_confident(result):
-        return ["needs-human-triage"]  # a human decides instead of a shaky guess
+        return ["needs-human-triage"] 
     labels = [TYPE_LABELS[result.type.value], result.priority.value]
     if result.type.value == "bug" and REPRO_ITEMS & set(result.missing_info):
         labels.append("needs-repro")

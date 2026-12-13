@@ -4,8 +4,9 @@ import Insights from "./Insights";
 import ResultCard from "./ResultCard";
 
 const EXAMPLES = [
-  { label: "Known duplicate (cpptools #14601)", url: "https://github.com/microsoft/vscode-cpptools/issues/14601" },
-  { label: "Another duplicate (cpptools #13544)", url: "https://github.com/microsoft/vscode-cpptools/issues/13544" },
+  { label: "Duplicate: custom agents not applied (VS Code #344738)", url: "https://github.com/microsoft/vscode/issues/344738" },
+  { label: "Duplicate: hamburger menu does not open (VS Code #334729)", url: "https://github.com/microsoft/vscode/issues/334729" },
+  { label: "Duplicate: cannot undo chat changes (VS Code #346349)", url: "https://github.com/microsoft/vscode/issues/346349" },
   { label: "Repo without history (Flask #5804)", url: "https://github.com/pallets/flask/issues/5804" },
 ];
 
