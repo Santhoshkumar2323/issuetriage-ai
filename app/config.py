@@ -5,8 +5,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class RepoConfig(BaseModel):
-    """One GitHub repo we read issues from, and what it calls its duplicate label."""
-
     name: str
     duplicate_label: str
 
@@ -18,7 +16,7 @@ REPOS = [
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", str_strip_whitespace=True)
 
     database_url: str
     redis_url: str
@@ -30,21 +28,21 @@ class Settings(BaseSettings):
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-20b"
     gemini_api_key: str = ""
-    gemini_llm_model: str = "gemini-2.5-flash"
+    gemini_llm_model: str = "gemini-3.5-flash"
     gemini_embed_model: str = "gemini-embedding-001"
     embedding_dim: int = 768
     llm_timeout_seconds: float = 30.0
 
-    similarity_threshold: float = 0.80
+    similarity_threshold: float = 0.92
     candidate_threshold: float = 0.80
     verify_enabled: bool = True
-    verify_min_confidence: float = 0.9    
+    verify_min_confidence: float = 0.9
     min_confidence: float = 0.60
     dry_run: bool = True
     max_jobs: int = 4
     max_job_tries: int = 3
     rate_limit_per_minute: int = 10
-    post_repos: str = ""  
+    post_repos: str = ""
 
 
 @lru_cache
@@ -53,11 +51,11 @@ def get_settings() -> Settings:
 
 
 def get_repo(name: str) -> RepoConfig | None:
-    """Find a repo in REPOS by name, ignoring upper/lower case."""
     for repo in REPOS:
         if repo.name.lower() == name.lower():
             return repo
     return None
+
 
 def post_repo_set() -> set[str]:
     return {r.strip().lower() for r in get_settings().post_repos.split(",") if r.strip()}

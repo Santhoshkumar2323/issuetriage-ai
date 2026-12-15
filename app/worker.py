@@ -22,7 +22,8 @@ async def _duplicate(repo: str, issue: dict) -> DuplicateMatch:
                 session, repo, issue["title"], issue["body"],
                 exclude=issue["number"], before=issue["created_at"],
             )
-    except (Exception, SystemExit) as exc: 
+    except (Exception, SystemExit) as exc:
+        print(f"duplicate check failed for {repo}#{issue['number']}: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
         return DuplicateMatch(
             checked=False, reason=f"Duplicate check unavailable ({type(exc).__name__})"
         )
@@ -66,12 +67,13 @@ async def triage_job(ctx: dict, repo: str, number: int, post: bool = False) -> d
     try:
         return await process_issue(repo, number, post)
     except GitHubError as exc:
-        if exc.status in (400, 404):  
+        if exc.status in (400, 404):
             return {"error": exc.message, "status": exc.status}
         failure: Exception = exc
     except Exception as exc:
         failure = exc
     attempt = ctx["job_try"]
+    print(f"triage_job {repo}#{number} try {attempt} failed: {type(failure).__name__}: {str(failure)[:300]}", flush=True)
     if attempt < get_settings().max_job_tries:
         raise Retry(defer=backoff_seconds(attempt))
     payload = {"repo": repo, "number": number, "post": post}
